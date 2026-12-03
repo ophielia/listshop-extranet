@@ -5,7 +5,8 @@
 export const environment = {
   production: false,
     //apiUrl: 'https://nastyvarmits.fr/api/'
-    apiUrl: 'http://localhost:8182/'
+    //apiUrl: 'http://localhost:8182/'
+    apiUrl: 'http://localhost:8888/'
 };
 
 /*
@@ -13,5 +14,6 @@ export const environment = {
  * `zone.run`, `zoneDelegate.invokeTask` for easier debugging, you can
  * import the following file, but please comment it out in production mode
  * because it will have performance impact when throw error
+ *
  */
 // import 'zone.js/dist/zone-error';  // Included with Angular CLI.

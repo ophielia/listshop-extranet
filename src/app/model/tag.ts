@@ -1,4 +1,3 @@
-import {Dish} from "./dish";
 
 export interface ITag {
   tag_id: string;
@@ -7,7 +6,7 @@ export interface ITag {
   tag_type: string;
   power: number;
   parent_id: string;
-  dishes: Dish[];
+  dishes: any[];
   assign_select: boolean;
   search_select: boolean;
   is_inverted: boolean;
@@ -27,7 +26,7 @@ export class Tag implements ITag {
   tag_type: string;
   power: number;
   parent_id: string;
-  dishes: Dish[];
+  dishes: any[];
   assign_select: boolean;
   search_select: boolean;
   is_inverted: boolean;
