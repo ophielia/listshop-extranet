@@ -19,7 +19,6 @@ import {ListGenerateProperties} from "../../model/listgenerateproperties";
 import {PostTagAssign} from "../../model/posttagassign";
 import {IUnitList} from "../../model/unit";
 import {FoodFactor} from "../../model/food-factor";
-import {json} from "express";
 
 
 @Injectable()

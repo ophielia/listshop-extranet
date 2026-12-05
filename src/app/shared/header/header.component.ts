@@ -1,6 +1,5 @@
 import {AfterViewInit, Component, HostListener, Inject} from '@angular/core';
 import {DOCUMENT} from '@angular/common';
-import {WINDOW} from '../services/windows.service';
 import {BreakpointObserver} from '@angular/cdk/layout';
 import {AuthenticationService} from "../services/authentication.service";
 
@@ -26,7 +25,6 @@ export class HeaderComponent implements AfterViewInit {
 
     constructor(
         @Inject(DOCUMENT) private document: Document,
-        @Inject(WINDOW) private window,
         public breakpointObserver: BreakpointObserver,
         private authorizationService: AuthenticationService
     ) {
@@ -48,16 +46,7 @@ export class HeaderComponent implements AfterViewInit {
         this.activeClass = val;
     }
 
-    // @HostListener Decorator
-    @HostListener('window:scroll', ['$event'])
-    onWindowScroll() {
-        const number = this.window.pageYOffset || this.document.documentElement.scrollTop || this.document.body.scrollTop || 0;
-        if (number >= 60) {
-            this.darkHeader = true;
-        } else {
-            this.darkHeader = false;
-        }
-    }
+
 
     logout(): void {
         this.authorizationService.logout().subscribe(t => {

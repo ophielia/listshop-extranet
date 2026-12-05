@@ -1,6 +1,5 @@
 import {Component, EventEmitter, Input, OnDestroy, OnInit, Output} from '@angular/core';
 import {ITag} from "../../../model/tag";
-import {Dish} from "../../../model/dish";
 import TagType from "../../../model/tag-type";
 import {Subscription} from "rxjs";
 import {TagService} from "../../services/tag.service";
@@ -32,8 +31,7 @@ export class TagSelectComponent implements OnInit, OnDestroy {
     name: string;
     loaded: boolean = false;
 
-    dish: Dish = <Dish>{dish_id: "", name: "", description: ""};
-    currentSelect: string;
+
     showAddTags: boolean;
 
     allTagTypes: string[];
