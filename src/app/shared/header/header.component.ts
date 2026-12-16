@@ -1,6 +1,5 @@
 import {AfterViewInit, Component, HostListener, Inject} from '@angular/core';
 import {DOCUMENT} from '@angular/common';
-import {WINDOW} from '../services/windows.service';
 import {BreakpointObserver} from '@angular/cdk/layout';
 import {AuthenticationService} from "../services/authentication.service";
 
@@ -21,12 +20,13 @@ export class HeaderComponent implements AfterViewInit {
     public contactOffset: any = null;
     public isOpenMobile = false;
     public darkHeader = false;
+    public isHeaderVisible = true;
+    private lastScrollTop = 0;
     public menuItems: any[];
     public isLoggedIn: boolean;
 
     constructor(
         @Inject(DOCUMENT) private document: Document,
-        @Inject(WINDOW) private window,
         public breakpointObserver: BreakpointObserver,
         private authorizationService: AuthenticationService
     ) {
@@ -48,16 +48,26 @@ export class HeaderComponent implements AfterViewInit {
         this.activeClass = val;
     }
 
-    // @HostListener Decorator
-    @HostListener('window:scroll', ['$event'])
+    @HostListener('window:scroll', [])
     onWindowScroll() {
-        const number = this.window.pageYOffset || this.document.documentElement.scrollTop || this.document.body.scrollTop || 0;
-        if (number >= 60) {
-            this.darkHeader = true;
+        const scrollTop = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop;
+
+        // Toggle darkHeader based on scroll position
+        this.darkHeader = scrollTop > 50;
+
+        // Determine if scrolling up or down
+        if (scrollTop > this.lastScrollTop && scrollTop > 100) {
+            // Scrolling down
+            this.isHeaderVisible = false;
         } else {
-            this.darkHeader = false;
+            // Scrolling up or at the top
+            this.isHeaderVisible = true;
         }
+
+        this.lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
     }
+
+
 
     logout(): void {
         this.authorizationService.logout().subscribe(t => {

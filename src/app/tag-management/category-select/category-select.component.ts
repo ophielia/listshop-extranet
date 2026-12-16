@@ -1,7 +1,6 @@
 import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
 import {Subscription} from "rxjs";
 import {TagSearchCriteria} from "../../model/tag-search-criteria";
-import {Dish} from "../../model/dish";
 import {NGXLogger} from "ngx-logger";
 import {TagService} from "../../shared/services/tag.service";
 import TagType from "../../model/tag-type";
@@ -30,8 +29,6 @@ export class CategorySelectComponent implements OnInit {
   name: string;
   loaded: boolean = false;
 
-  dish: Dish = <Dish>{dish_id: "", name: "", description: ""};
-  currentSelect: string;
   showAddTags: boolean;
 
   allTagTypes: string[];

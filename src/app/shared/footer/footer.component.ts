@@ -1,5 +1,4 @@
 import { Component, HostListener } from '@angular/core';
-import { ColorPickerService } from '../../shared/services/color-picker.service';
 @Component({
   selector: 'app-footer',
   templateUrl: './footer.component.html',
@@ -12,7 +11,7 @@ export class FooterComponent {
   public open = false;
   today: number = Date.now();
 
-  constructor(public customize: ColorPickerService) { }
+  constructor() { }
 
   onActivate() {
     const scrollToTop = window.setInterval(() => {
@@ -30,7 +29,6 @@ export class FooterComponent {
   }
 
   customizeColorScheme(val) {
-    this.customize.setColorScheme(val);
   }
 
   @HostListener('window:scroll', [])

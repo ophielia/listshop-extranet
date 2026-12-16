@@ -293,6 +293,27 @@
 
                             </div>
                         </div>
+                        <div class="ls-panel" *ngIf="showLayoutCategoryList">
+                            <div class="cancel-link">
+                                <div (click)="toggleShowLayoutCategory()" class="cancel-link">
+                                    <img class="sm-button"
+                                         src="../../../assets/images/listshop/icons/orangeround/xmarksthespot.png"
+                                         alt="add">
+                                </div>
+                            </div>
+                            <div *ngIf="!assignLayoutCategory" class="ls-add-tag">
+                                <app-layout-category-select class="at-tag-select-style"
+                                                            [showCancelButton]="false"
+                                                            [placeholderText]="'Select Layout Category'"
+                                                            (categorySelected)="selectLayoutCategoryForAssign($event)"></app-layout-category-select>
+                            </div>
+                            <div *ngIf="assignLayoutCategory">
+                                {{assignLayoutCategory.name}}
+                            </div>
+                            <div *ngIf="assignLayoutCategory" class="panel-action" (click)="assignSelectedToLayoutCategory()">
+                                Assign Selected to Layout Category
+                            </div>
+                        </div>
                         <div class="ls-panel" *ngIf="showChangeTagName">
                             <div (click)="toggleShowChangeName()" class="cancel-link">
                                 <img class="sm-button"
@@ -320,6 +341,7 @@
                             <li *ngIf="!showAddToUser" (click)="toggleShowAssign()">Assign Tag To User</li>
                             <li *ngIf="!showChangeTagName" (click)="toggleShowChangeName()">Change Tag Name</li>
                             <li *ngIf="!showCategoryList" (click)="toggleShowCategory()">Assign Catagories</li>
+                            <li *ngIf="!showLayoutCategoryList" (click)="toggleShowLayoutCategory()">Assign Layout Category</li>
                             <li (click)="createStandard()">Create Standard For Selected</li>
                             <li (click)="markSelectedAsSolid()">Set Selected To Solid</li>
                             <li (click)="markSelectedAsLiquid()">Set Selected To Liquid</li>

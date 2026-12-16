@@ -1,5 +1,13 @@
 @import '../../../assets/scss/variable';
 
+.navbar.fixed-top {
+  transition: transform 0.3s ease-in-out;
+}
+
+.header-hidden {
+  transform: translateY(-100%);
+}
+
 .nav-text-align {
   margin-top: 5px;
 }

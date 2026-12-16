@@ -10,20 +10,17 @@
                     panelStyleClass="autocomplete-panel"
                     styleClass="ls-autocomplete"
                     [delay]="200"
-                    (onSelect)="bingo($event)"
+                    (onSelect)="onSelect($event)"
                     (keyup.enter)="checkSearchEnter(focusanchor)"
-                    (keyup.escape)="cancelSelectCategory()"
+                    (keyup.escape)="cancelAction()"
                     placeholder="{{placeholderText}}" [minLength]="1" #focusanchor></p-autoComplete>
 
         </td>
         <ng-container *ngIf="showCancelButton">
-            <td class="cancel-button" (click)="cancelSelectCategory()">X</td>
+            <td class="cancel-button" (click)="cancel()">X</td>
         </ng-container>
         <ng-container *ngIf="!showCancelButton">
             <td class="no-cancel-button"></td>
         </ng-container>
     <tr>
 </table>
-
-
-
