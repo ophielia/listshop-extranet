@@ -320,6 +320,19 @@ export class TagService {
 
     }
 
+    assignDefaultLayoutCategoryToTags(tagIds: string[], layoutCategoryId: string) {
+        var tagOperationPut: ITagOperationPut = <ITagOperationPut>({
+            tag_ids: tagIds,
+            tag_operation_type: TagOperationType.AssignLayoutCategory,
+            assign_id: layoutCategoryId
+        });
+
+        return this
+            .httpClient
+            .put(this.adminTagUrl,
+                JSON.stringify(tagOperationPut), {observe: 'response'});
+    }
+
     copyFoodFromTag(tagIds: string[], fromTagId: string) {
         var tagOperationPut: ITagOperationPut = <ITagOperationPut>({
             tag_ids: tagIds,

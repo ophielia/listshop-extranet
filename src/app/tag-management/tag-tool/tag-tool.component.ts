@@ -18,6 +18,7 @@ import {IFoodCategory} from "../../model/food-category";
 import {IFood} from "../../model/food";
 import {TagSearchContext} from "../tag-search-context/tag-search-context";
 import TagOperationType from "../../model/tag-operation-type";
+import {ILayoutCategory} from "../../model/layout-category";
 
 @Component({
     selector: 'app-tag-tool',
@@ -66,6 +67,8 @@ export class TagToolComponent implements OnInit, OnDestroy {
     showUserFilter: boolean;
     showCategoryList: boolean;
     assignCategory: IFoodCategory;
+    showLayoutCategoryList: boolean;
+    assignLayoutCategory: ILayoutCategory;
     browseAllCategories: boolean;
     allCategoryList: IFoodCategory[];
     isFoodSearch: boolean;
@@ -469,6 +472,29 @@ export class TagToolComponent implements OnInit, OnDestroy {
 
     toggleShowCategory() {
         this.showCategoryList = !this.showCategoryList;
+    }
+
+    assignSelectedToLayoutCategory() {
+        if (!this.selectedTags || this.selectedTags.length == 0) {
+            this.showLayoutCategoryList = false;
+            return;
+        }
+        let category_id = this.assignLayoutCategory.category_id;
+        let tagIds = this.selectedTags.map(t => t.tag_id);
+        this.tagService.assignDefaultLayoutCategoryToTags(tagIds, category_id).subscribe(r => {
+            this.retrieveTagList();
+            this.assignLayoutCategory = null;
+        });
+        this.showLayoutCategoryList = false;
+        this.selectedTags = [];
+    }
+
+    selectLayoutCategoryForAssign(result: ILayoutCategory) {
+        this.assignLayoutCategory = result;
+    }
+
+    toggleShowLayoutCategory() {
+        this.showLayoutCategoryList = !this.showLayoutCategoryList;
     }
 
     showFoodSearch(show: boolean) {

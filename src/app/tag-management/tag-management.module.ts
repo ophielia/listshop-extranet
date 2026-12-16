@@ -18,6 +18,7 @@ import {CategorySelectComponent} from './category-select/category-select.compone
 import {SearchTermSelectComponent} from './search-term-select/search-term-select.component';
 import {TagCopyComponent} from './tag-copy/tag-copy.component';
 import {TagSearchContext} from './tag-search-context/tag-search-context';
+import {LayoutCategorySelectComponent} from './layout-category-select/layout-category-select.component';
 
 
 @NgModule({
@@ -29,9 +30,9 @@ import {TagSearchContext} from './tag-search-context/tag-search-context';
         TagEditComponent,
         CategoryReviewComponent,
         CategorySelectComponent,
-        TagEditComponent,
         SearchTermSelectComponent,
-        TagCopyComponent],
+        TagCopyComponent,
+        LayoutCategorySelectComponent],
     exports: [],
     imports: [
         CommonModule,
