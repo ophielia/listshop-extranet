@@ -20,6 +20,8 @@ export class HeaderComponent implements AfterViewInit {
     public contactOffset: any = null;
     public isOpenMobile = false;
     public darkHeader = false;
+    public isHeaderVisible = true;
+    private lastScrollTop = 0;
     public menuItems: any[];
     public isLoggedIn: boolean;
 
@@ -44,6 +46,25 @@ export class HeaderComponent implements AfterViewInit {
 
     active(val) {
         this.activeClass = val;
+    }
+
+    @HostListener('window:scroll', [])
+    onWindowScroll() {
+        const scrollTop = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop;
+
+        // Toggle darkHeader based on scroll position
+        this.darkHeader = scrollTop > 50;
+
+        // Determine if scrolling up or down
+        if (scrollTop > this.lastScrollTop && scrollTop > 100) {
+            // Scrolling down
+            this.isHeaderVisible = false;
+        } else {
+            // Scrolling up or at the top
+            this.isHeaderVisible = true;
+        }
+
+        this.lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
     }
 
 

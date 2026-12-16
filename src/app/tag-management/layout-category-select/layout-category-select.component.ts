@@ -51,9 +51,10 @@ export class LayoutCategorySelectComponent implements OnInit {
   }
 
   onSelect(event) {
-    this.categorySelected.emit(event);
     this.autoSelectedCategory = null;
     this.filteredCategories = null;
+    this.categorySelected.emit(event);
+
   }
 
   cancelAction() {

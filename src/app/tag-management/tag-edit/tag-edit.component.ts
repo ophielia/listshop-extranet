@@ -89,16 +89,19 @@ export class TagEditComponent implements OnInit, OnDestroy {
     toggleShowChangeParent() {
         this.showChangeParent = !this.showChangeParent;
         this.assignTag = null;
+        this.assignCategory = null;
     }
 
     toggleShowChangeName() {
         this.showChangeTagName = !this.showChangeTagName;
         this.assignTag = null;
+        this.assignCategory = null;
     }
 
     toggleShowChangeLayout() {
         this.showChangeLayout = !this.showChangeLayout;
         this.assignTag = null;
+        this.assignCategory = null;
     }
 
     toggleAddConversion() {
@@ -194,6 +197,7 @@ export class TagEditComponent implements OnInit, OnDestroy {
             this.refreshTag();
             this.showChangeParent = false;
             this.assignTag = null;
+            this.assignCategory = null;
         });
     }
 
@@ -207,6 +211,7 @@ export class TagEditComponent implements OnInit, OnDestroy {
             this.refreshTag();
             this.showChangeLayout = false;
             this.assignTag = null;
+            this.assignCategory = null;
         });
     }
 
@@ -219,6 +224,7 @@ export class TagEditComponent implements OnInit, OnDestroy {
             .subscribe(data => {
                 this.refreshTag();
                 this.assignTag = null;
+                this.assignCategory = null;
                 this.tagNameEntry = "";
                 this.showChangeTagName = false;
             });
