@@ -3,7 +3,6 @@ import { CommonModule } from '@angular/common';
 import { HomeRoutingModule } from './home-routing.module';
 import { SharedModule } from '../shared/shared.module';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { CarouselModule } from 'ngx-owl-carousel-o';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 
 import { HomeComponent } from './home.component';
@@ -20,7 +19,6 @@ import {PrivacyComponent} from "./privacy/privacy.component";
     SharedModule,
     ReactiveFormsModule,
     FormsModule,
-    CarouselModule,
     NgbModule
   ],
   declarations: [

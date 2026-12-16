@@ -1,6 +1,5 @@
 import { Component, HostListener, Inject, AfterViewInit } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
-import { WINDOW } from '../../shared/services/windows.service';
 import { BreakpointObserver, BreakpointState } from '@angular/cdk/layout';
 import {AuthenticationService} from "../../shared/services/authentication.service";
 
@@ -26,7 +25,6 @@ export class ContentHeaderComponent implements AfterViewInit  {
 
   constructor(
                @Inject(DOCUMENT) private document: Document,
-               @Inject(WINDOW) private window,
                public breakpointObserver: BreakpointObserver,
                private authorizationService : AuthenticationService
     ) {

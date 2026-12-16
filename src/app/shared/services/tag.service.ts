@@ -19,7 +19,6 @@ import {ListGenerateProperties} from "../../model/listgenerateproperties";
 import {PostTagAssign} from "../../model/posttagassign";
 import {IUnitList} from "../../model/unit";
 import {FoodFactor} from "../../model/food-factor";
-import {json} from "express";
 
 
 @Injectable()
@@ -319,6 +318,19 @@ export class TagService {
             .put(this.adminTagUrl,
                 JSON.stringify(tagOperationPut), {observe: 'response'});
 
+    }
+
+    assignDefaultLayoutCategoryToTags(tagIds: string[], layoutCategoryId: string) {
+        var tagOperationPut: ITagOperationPut = <ITagOperationPut>({
+            tag_ids: tagIds,
+            tag_operation_type: TagOperationType.AssignLayoutCategory,
+            assign_id: layoutCategoryId
+        });
+
+        return this
+            .httpClient
+            .put(this.adminTagUrl,
+                JSON.stringify(tagOperationPut), {observe: 'response'});
     }
 
     copyFoodFromTag(tagIds: string[], fromTagId: string) {
